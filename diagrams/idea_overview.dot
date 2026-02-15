@@ -1,0 +1,65 @@
+digraph IdeaOverview {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontsize=12];
+    
+    labelloc="t";
+    label="Home - AI-Driven Adaptive Learning Platform\nIdea Overview";
+    fontsize=16;
+    
+    // Problem
+    subgraph cluster_problem {
+        label="THE PROBLEM";
+        style=filled;
+        color="#FFCDD2";
+        
+        P1 [label="High Dropout Rates\n(Unmotivating Platforms)", fillcolor="#EF5350", fontcolor="white"];
+        P2 [label="One-Size-Fits-All\n(No Personalization)", fillcolor="#EF5350", fontcolor="white"];
+        P3 [label="No Mastery Tracking\n(Just Completion)", fillcolor="#EF5350", fontcolor="white"];
+        P4 [label="English-Only\n(400M+ Excluded)", fillcolor="#EF5350", fontcolor="white"];
+        P5 [label="High-Bandwidth\n(Rural Inaccessible)", fillcolor="#EF5350", fontcolor="white"];
+        P6 [label="Answer Dumping\n(No Learning)", fillcolor="#EF5350", fontcolor="white"];
+    }
+    
+    // Solution
+    subgraph cluster_solution {
+        label="OUR SOLUTION";
+        style=filled;
+        color="#C8E6C9";
+        
+        S1 [label="Knowledge Graph\nMastery Tracking", fillcolor="#66BB6A", fontcolor="white"];
+        S2 [label="Socratic Hint Engine\n(Guides Thinking)", fillcolor="#66BB6A", fontcolor="white"];
+        S3 [label="ML-Powered\nAdaptive Difficulty", fillcolor="#66BB6A", fontcolor="white"];
+        S4 [label="🚀 Cognitive Load\nOptimizer (CLO)", fillcolor="#FFA726", fontcolor="white", style="filled,bold"];
+        S5 [label="6 Indian Languages\nLow-Bandwidth Mode", fillcolor="#66BB6A", fontcolor="white"];
+        S6 [label="AWS Serverless\n<$0.10/user/month", fillcolor="#66BB6A", fontcolor="white"];
+    }
+    
+    // Impact
+    subgraph cluster_impact {
+        label="EXPECTED IMPACT";
+        style=filled;
+        color="#BBDEFB";
+        
+        I1 [label="70% Engagement\n(3+ sessions/week)", fillcolor="#42A5F5", fontcolor="white"];
+        I2 [label="25-Point Mastery\nImprovement (30 days)", fillcolor="#42A5F5", fontcolor="white"];
+        I3 [label="60% Retention\n(90 days)", fillcolor="#42A5F5", fontcolor="white"];
+        I4 [label="35% Less Frustration\n50% More Flow State", fillcolor="#FFA726", fontcolor="white", style="filled,bold"];
+    }
+    
+    // Connections
+    P1 -> S1 [label="Solves", color="#4CAF50", penwidth=2];
+    P2 -> S3 [label="Solves", color="#4CAF50", penwidth=2];
+    P3 -> S1 [label="Solves", color="#4CAF50", penwidth=2];
+    P4 -> S5 [label="Solves", color="#4CAF50", penwidth=2];
+    P5 -> S5 [label="Solves", color="#4CAF50", penwidth=2];
+    P6 -> S2 [label="Solves", color="#4CAF50", penwidth=2];
+    
+    {P1, P2, P3, P4, P5, P6} -> S4 [label="Breakthrough", color="#FF9800", penwidth=3, style=dashed];
+    
+    S1 -> I1 [color="#2196F3", penwidth=2];
+    S2 -> I1 [color="#2196F3", penwidth=2];
+    S3 -> I2 [color="#2196F3", penwidth=2];
+    S4 -> I4 [color="#FF9800", penwidth=3];
+    S5 -> I3 [color="#2196F3", penwidth=2];
+    S6 -> I3 [color="#2196F3", penwidth=2];
+}

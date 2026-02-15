@@ -1,0 +1,97 @@
+digraph UserLearningFlow {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor=lightblue];
+    
+    Start [label="Student Login", fillcolor=lightgreen];
+    
+    subgraph cluster_onboarding {
+        label="Onboarding";
+        style=filled;
+        color=lightyellow;
+        Auth [label="Authentication\n(JWT Token)"];
+        LangSelect [label="Language\nSelection"];
+        Diagnostic [label="Initial Diagnostic\nAssessment\n(5 Questions)"];
+        InitGraph [label="Initialize\nKnowledge Graph"];
+    }
+    
+    subgraph cluster_dashboard {
+        label="Dashboard View";
+        style=filled;
+        color=lightcoral;
+        ViewProgress [label="View Progress\nMastery Scores"];
+        ViewGraph [label="Knowledge Graph\nVisualization"];
+        ViewStreak [label="Streak &\nAchievements"];
+        SelectConcept [label="Select Concept\nor Accept\nRecommendation"];
+    }
+    
+    subgraph cluster_learning {
+        label="Learning Session";
+        style=filled;
+        color=plum;
+        GetQuestion [label="Retrieve Question\n(Adaptive Difficulty)"];
+        AttemptQuestion [label="Attempt Question\n(Timer Starts)"];
+        NeedHelp [label="Need Help?", shape=diamond, fillcolor=yellow];
+        RequestHint [label="Request Hint\n(L1/L2/L3)"];
+        ReceiveHint [label="Receive\nSocratic Hint"];
+        SubmitAnswer [label="Submit Answer"];
+    }
+    
+    subgraph cluster_evaluation {
+        label="Evaluation & Update";
+        style=filled;
+        color=lightgreen;
+        ValidateAnswer [label="Validate Answer"];
+        UpdateMastery [label="Update Mastery\nScore"];
+        AwardPoints [label="Award Points\n(with penalties)"];
+        CheckUnlock [label="Check Prerequisite\nUnlocking"];
+        AdjustDifficulty [label="Adjust Difficulty\nfor Next Question"];
+    }
+    
+    subgraph cluster_tracking {
+        label="Progress Tracking";
+        style=filled;
+        color=lightgray;
+        UpdateGraph [label="Update Knowledge\nGraph"];
+        UpdateStreak [label="Update Streak\nCounter"];
+        CheckAchievements [label="Check Achievement\nTriggers"];
+        GenerateReport [label="Generate\nPerformance Report\n(After 10+ Questions)"];
+    }
+    
+    ContinueLearning [label="Continue Learning?", shape=diamond, fillcolor=yellow];
+    End [label="End Session", fillcolor=red];
+    
+    // Flow connections
+    Start -> Auth;
+    Auth -> LangSelect;
+    LangSelect -> Diagnostic;
+    Diagnostic -> InitGraph;
+    InitGraph -> ViewProgress;
+    
+    ViewProgress -> ViewGraph;
+    ViewGraph -> ViewStreak;
+    ViewStreak -> SelectConcept;
+    
+    SelectConcept -> GetQuestion;
+    GetQuestion -> AttemptQuestion;
+    AttemptQuestion -> NeedHelp;
+    
+    NeedHelp -> RequestHint [label="Yes"];
+    NeedHelp -> SubmitAnswer [label="No"];
+    RequestHint -> ReceiveHint;
+    ReceiveHint -> AttemptQuestion [label="Try Again"];
+    
+    SubmitAnswer -> ValidateAnswer;
+    ValidateAnswer -> UpdateMastery;
+    UpdateMastery -> AwardPoints;
+    AwardPoints -> CheckUnlock;
+    CheckUnlock -> AdjustDifficulty;
+    
+    AdjustDifficulty -> UpdateGraph;
+    UpdateGraph -> UpdateStreak;
+    UpdateStreak -> CheckAchievements;
+    CheckAchievements -> GenerateReport;
+    
+    GenerateReport -> ContinueLearning;
+    ContinueLearning -> SelectConcept [label="Yes"];
+    ContinueLearning -> End [label="No"];
+}

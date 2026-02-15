@@ -1,0 +1,96 @@
+digraph HomeArchitecture {
+    rankdir=TB;
+    node [shape=box, style=rounded];
+    
+    // Define clusters
+    subgraph cluster_interface {
+        label="Student Interface";
+        style=filled;
+        color=lightblue;
+        Student [label="Student\n(Web/Mobile)"];
+        PWA [label="Progressive\nWeb App"];
+    }
+    
+    subgraph cluster_cdn {
+        label="Content Delivery";
+        style=filled;
+        color=lightgreen;
+        CloudFront [label="AWS CloudFront\nEdge Caching\nLow-Bandwidth Mode"];
+    }
+    
+    subgraph cluster_api {
+        label="API Layer";
+        style=filled;
+        color=lightyellow;
+        APIGateway [label="AWS API Gateway\nREST + Auth\nRate Limiting"];
+        Cognito [label="AWS Cognito\nUser Authentication"];
+    }
+    
+    subgraph cluster_compute {
+        label="Serverless Compute";
+        style=filled;
+        color=lightcoral;
+        QuestionLambda [label="Question Service\nLambda"];
+        HintLambda [label="Hint Service\nLambda"];
+        ProgressLambda [label="Progress Service\nLambda"];
+        ReportLambda [label="Report Service\nLambda"];
+    }
+    
+    subgraph cluster_ai {
+        label="AI/ML Services";
+        style=filled;
+        color=plum;
+        Bedrock [label="AWS Bedrock\nClaude 3 Sonnet\nSocratic Hints"];
+        SageMaker [label="AWS SageMaker\nAdaptive Engine\nXGBoost Model"];
+        Translate [label="AWS Translate\nMultilingual\n6 Languages"];
+    }
+    
+    subgraph cluster_data {
+        label="Data Layer";
+        style=filled;
+        color=lightgray;
+        DynamoDB [label="AWS DynamoDB\nKnowledge Graph\nUser Progress\nMastery Scores"];
+        S3 [label="AWS S3\nPerformance Reports\nTranslated Content\nMedia Assets"];
+        ElastiCache [label="AWS ElastiCache\nSession Cache\nFrequent Data"];
+    }
+    
+    subgraph cluster_security {
+        label="Security & Monitoring";
+        style=filled;
+        color=pink;
+        KMS [label="AWS KMS\nEncryption"];
+        CloudWatch [label="AWS CloudWatch\nMonitoring\nAlerts"];
+        GuardDuty [label="AWS GuardDuty\nThreat Detection"];
+    }
+    
+    // Define connections
+    Student -> PWA;
+    PWA -> CloudFront;
+    CloudFront -> APIGateway;
+    APIGateway -> Cognito;
+    
+    APIGateway -> QuestionLambda;
+    APIGateway -> HintLambda;
+    APIGateway -> ProgressLambda;
+    APIGateway -> ReportLambda;
+    
+    HintLambda -> Bedrock [label="Generate\nHints"];
+    QuestionLambda -> SageMaker [label="Predict\nDifficulty"];
+    HintLambda -> Translate [label="Translate\nContent"];
+    
+    QuestionLambda -> DynamoDB [label="Query\nQuestions"];
+    ProgressLambda -> DynamoDB [label="Update\nMastery"];
+    HintLambda -> DynamoDB [label="Log\nHints"];
+    
+    ReportLambda -> Bedrock [label="Generate\nReports"];
+    ReportLambda -> S3 [label="Store\nReports"];
+    
+    QuestionLambda -> ElastiCache [label="Cache\nData"];
+    
+    DynamoDB -> KMS [label="Encrypt"];
+    S3 -> KMS [label="Encrypt"];
+    
+    APIGateway -> CloudWatch [label="Logs"];
+    DynamoDB -> CloudWatch [label="Metrics"];
+    APIGateway -> GuardDuty [label="Monitor"];
+}

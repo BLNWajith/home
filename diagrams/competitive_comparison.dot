@@ -1,0 +1,69 @@
+digraph CompetitiveComparison {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fontsize=11];
+    
+    labelloc="t";
+    label="Home vs Generic AI Tutors - Competitive Comparison";
+    fontsize=16;
+    
+    // Home Features
+    subgraph cluster_home {
+        label="HOME PLATFORM";
+        style=filled;
+        color="#C8E6C9";
+        
+        H1 [label="Socratic Hints\n(Guides Thinking)", fillcolor="#66BB6A", fontcolor="white"];
+        H2 [label="🚀 Cognitive Load\nOptimizer (CLO)", fillcolor="#FFA726", fontcolor="white", style="filled,bold"];
+        H3 [label="Knowledge Graph\nMastery Tracking", fillcolor="#66BB6A", fontcolor="white"];
+        H4 [label="ML-Powered\nAdaptive Difficulty", fillcolor="#66BB6A", fontcolor="white"];
+        H5 [label="6 Languages\nLow-Bandwidth", fillcolor="#66BB6A", fontcolor="white"];
+        H6 [label="<$0.10/user/month\nAWS Serverless", fillcolor="#66BB6A", fontcolor="white"];
+    }
+    
+    // Generic AI Tutors
+    subgraph cluster_generic {
+        label="GENERIC AI TUTORS";
+        style=filled;
+        color="#FFCDD2";
+        
+        G1 [label="Direct Answers\n(Passive Learning)", fillcolor="#EF5350", fontcolor="white"];
+        G2 [label="No Cognitive\nOptimization", fillcolor="#EF5350", fontcolor="white"];
+        G3 [label="Quiz Scores Only\n(No Dependencies)", fillcolor="#EF5350", fontcolor="white"];
+        G4 [label="Static Difficulty\nLevels", fillcolor="#EF5350", fontcolor="white"];
+        G5 [label="English-Only\nHigh-Bandwidth", fillcolor="#EF5350", fontcolor="white"];
+        G6 [label="$5-10/user/month\nGeneric Cloud", fillcolor="#EF5350", fontcolor="white"];
+    }
+    
+    // Advantages
+    subgraph cluster_advantages {
+        label="COMPETITIVE ADVANTAGES";
+        style=filled;
+        color="#FFF9C4";
+        
+        A1 [label="Builds Problem-Solving\nNot Memorization", fillcolor="#FFF176", shape=note];
+        A2 [label="Prevents Overload\nMaintains Flow State\n12-18 Month Moat", fillcolor="#FFA726", fontcolor="white", shape=note, style="filled,bold"];
+        A3 [label="Visualizes Gaps\nPrerequisite-Aware", fillcolor="#FFF176", shape=note];
+        A4 [label="Maintains Optimal\nChallenge Level", fillcolor="#FFF176", shape=note];
+        A5 [label="Accessible to 400M+\nVernacular Learners", fillcolor="#FFF176", shape=note];
+        A6 [label="50-100x More\nAffordable", fillcolor="#FFF176", shape=note];
+    }
+    
+    // Connections
+    H1 -> A1 [label="vs", color="#4CAF50", penwidth=2];
+    G1 -> A1 [label="vs", color="#F44336", penwidth=2];
+    
+    H2 -> A2 [label="vs", color="#FF9800", penwidth=3, style=bold];
+    G2 -> A2 [label="vs", color="#F44336", penwidth=2];
+    
+    H3 -> A3 [label="vs", color="#4CAF50", penwidth=2];
+    G3 -> A3 [label="vs", color="#F44336", penwidth=2];
+    
+    H4 -> A4 [label="vs", color="#4CAF50", penwidth=2];
+    G4 -> A4 [label="vs", color="#F44336", penwidth=2];
+    
+    H5 -> A5 [label="vs", color="#4CAF50", penwidth=2];
+    G5 -> A5 [label="vs", color="#F44336", penwidth=2];
+    
+    H6 -> A6 [label="vs", color="#4CAF50", penwidth=2];
+    G6 -> A6 [label="vs", color="#F44336", penwidth=2];
+}

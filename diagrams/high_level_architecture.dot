@@ -1,0 +1,122 @@
+digraph HomeHighLevelArchitecture {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fontsize=12];
+    edge [fontsize=10];
+    
+    // Title
+    labelloc="t";
+    label="Home - AWS AI-Powered Adaptive Learning Platform\nAWS AI for Bharat Hackathon";
+    fontsize=16;
+    
+    // User Layer
+    subgraph cluster_users {
+        label="Users";
+        style=filled;
+        color="#E3F2FD";
+        
+        Students [label="Students\n(Grades 8-12)\nJEE/NEET Aspirants", fillcolor="#BBDEFB", shape=ellipse];
+        Educators [label="Educators\n& Parents", fillcolor="#BBDEFB", shape=ellipse];
+    }
+    
+    // Frontend Layer
+    subgraph cluster_frontend {
+        label="Frontend Layer";
+        style=filled;
+        color="#FFF3E0";
+        
+        PWA [label="Progressive Web App\n• React UI\n• Knowledge Graph Viz\n• Offline Support", fillcolor="#FFE0B2"];
+        CDN [label="AWS CloudFront\n• Edge Caching\n• Low-Bandwidth Mode\n• Mumbai/Delhi/Bangalore", fillcolor="#FFE0B2"];
+    }
+    
+    // API & Auth Layer
+    subgraph cluster_api {
+        label="API & Authentication";
+        style=filled;
+        color="#F3E5F5";
+        
+        API [label="AWS API Gateway\n• REST Endpoints\n• Rate Limiting\n• JWT Auth", fillcolor="#E1BEE7"];
+        Auth [label="AWS Cognito\n• User Pools\n• Multi-Factor Auth", fillcolor="#E1BEE7"];
+    }
+    
+    // Core Services Layer
+    subgraph cluster_services {
+        label="Serverless Microservices (AWS Lambda)";
+        style=filled;
+        color="#E8F5E9";
+        
+        Services [label="Lambda Functions\n━━━━━━━━━━━━━━━━\n• Question Service\n• Hint Service\n• Progress Service\n• Report Service", fillcolor="#C8E6C9"];
+    }
+    
+    // AI/ML Layer
+    subgraph cluster_ai {
+        label="AI/ML Intelligence Layer";
+        style=filled;
+        color="#FCE4EC";
+        
+        Bedrock [label="AWS Bedrock\n━━━━━━━━━━━━━━━━\nClaude 3 Sonnet\n• Socratic Hint Generation\n• Performance Reports\n• Answer Prevention", fillcolor="#F8BBD0", shape=box3d];
+        
+        SageMaker [label="AWS SageMaker\n━━━━━━━━━━━━━━━━\nXGBoost Model\n• Adaptive Difficulty\n• Real-time Prediction\n• Weekly Retraining", fillcolor="#F8BBD0", shape=box3d];
+        
+        Translate [label="AWS Translate\n━━━━━━━━━━━━━━━━\n• 6 Indian Languages\n• Batch Processing\n• Content Caching", fillcolor="#F8BBD0", shape=box3d];
+    }
+    
+    // Data Layer
+    subgraph cluster_data {
+        label="Data & Storage Layer";
+        style=filled;
+        color="#E0F2F1";
+        
+        DynamoDB [label="AWS DynamoDB\n━━━━━━━━━━━━━━━━\n• Knowledge Graph\n• User Progress\n• Mastery Scores\n• On-Demand Scaling", fillcolor="#B2DFDB", shape=cylinder];
+        
+        S3 [label="AWS S3\n━━━━━━━━━━━━━━━━\n• Performance Reports\n• Translated Content\n• Media Assets\n• Intelligent-Tiering", fillcolor="#B2DFDB", shape=cylinder];
+        
+        Cache [label="AWS ElastiCache\n━━━━━━━━━━━━━━━━\n• Session State\n• Frequent Queries\n• 5-min TTL", fillcolor="#B2DFDB", shape=cylinder];
+    }
+    
+    // Security & Monitoring Layer
+    subgraph cluster_security {
+        label="Security & Monitoring";
+        style=filled;
+        color="#FFEBEE";
+        
+        Security [label="Security Services\n━━━━━━━━━━━━━━━━\n• AWS KMS (Encryption)\n• AWS IAM (Access Control)\n• AWS GuardDuty (Threats)", fillcolor="#FFCDD2"];
+        
+        Monitoring [label="Monitoring & Logs\n━━━━━━━━━━━━━━━━\n• CloudWatch Metrics\n• CloudWatch Logs\n• Cost Explorer", fillcolor="#FFCDD2"];
+    }
+    
+    // Key Innovations Box
+    Innovations [label="Core Innovations\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n✓ Knowledge Graph Mastery Tracking\n✓ Socratic Hint Engine (No Answer Dumping)\n✓ ML-Powered Adaptive Difficulty\n✓ Multilingual + Low-Bandwidth Optimized\n✓ Cost: <$0.10 per user/month", 
+                fillcolor="#FFF9C4", 
+                shape=note, 
+                fontsize=11,
+                style="filled,bold"];
+    
+    // Connections - User Flow
+    Students -> PWA [label="Access", color="#1976D2", penwidth=2];
+    Educators -> PWA [label="Monitor", color="#1976D2"];
+    
+    PWA -> CDN [label="Content\nDelivery", color="#1976D2", penwidth=2];
+    CDN -> API [label="API\nRequests", color="#1976D2", penwidth=2];
+    
+    API -> Auth [label="Authenticate", color="#7B1FA2"];
+    API -> Services [label="Route\nRequests", color="#388E3C", penwidth=2];
+    
+    // Services to AI/ML
+    Services -> Bedrock [label="Generate\nHints & Reports", color="#C2185B", penwidth=2];
+    Services -> SageMaker [label="Predict\nDifficulty", color="#C2185B", penwidth=2];
+    Services -> Translate [label="Translate\nContent", color="#C2185B"];
+    
+    // Services to Data
+    Services -> DynamoDB [label="Read/Write\nProgress", color="#00796B", penwidth=2];
+    Services -> S3 [label="Store\nReports", color="#00796B"];
+    Services -> Cache [label="Cache\nQueries", color="#00796B"];
+    
+    // Security & Monitoring
+    DynamoDB -> Security [label="Encrypt", color="#D32F2F", style=dashed];
+    S3 -> Security [label="Encrypt", color="#D32F2F", style=dashed];
+    API -> Monitoring [label="Logs", color="#F57C00", style=dashed];
+    Services -> Monitoring [label="Metrics", color="#F57C00", style=dashed];
+    
+    // Innovation highlight
+    {rank=same; Bedrock; SageMaker; Translate; Innovations}
+}

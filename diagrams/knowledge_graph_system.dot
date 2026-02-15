@@ -1,0 +1,78 @@
+digraph KnowledgeGraphSystem {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled"];
+    
+    subgraph cluster_concepts {
+        label="Knowledge Graph Structure";
+        style=filled;
+        color=lightblue;
+        
+        // Physics concepts example
+        Mechanics [label="Mechanics\nMastery: 85%", fillcolor=lightgreen];
+        Kinematics [label="Kinematics\nMastery: 90%", fillcolor=lightgreen];
+        Dynamics [label="Dynamics\nMastery: 75%", fillcolor=yellow];
+        Energy [label="Energy\nMastery: 65%", fillcolor=yellow];
+        Momentum [label="Momentum\nMastery: 35%", fillcolor=lightcoral];
+        Rotation [label="Rotational Motion\nMastery: 20%", fillcolor=red];
+        
+        // Prerequisites
+        Kinematics -> Dynamics [label="prerequisite"];
+        Kinematics -> Energy [label="prerequisite"];
+        Dynamics -> Momentum [label="prerequisite"];
+        Dynamics -> Rotation [label="prerequisite"];
+        Energy -> Rotation [label="prerequisite"];
+    }
+    
+    subgraph cluster_mastery {
+        label="Mastery Calculation Engine";
+        style=filled;
+        color=lightyellow;
+        
+        RecentAccuracy [label="Recent Accuracy\n(40% weight)", fillcolor=lightblue];
+        Consistency [label="Consistency Factor\n(30% weight)", fillcolor=lightblue];
+        DifficultyWeighted [label="Difficulty Weighted\n(20% weight)", fillcolor=lightblue];
+        TimeEfficiency [label="Time Efficiency\n(10% weight)", fillcolor=lightblue];
+        
+        MasteryScore [label="Mastery Score\n(0-100)", fillcolor=lightgreen];
+        
+        RecentAccuracy -> MasteryScore;
+        Consistency -> MasteryScore;
+        DifficultyWeighted -> MasteryScore;
+        TimeEfficiency -> MasteryScore;
+    }
+    
+    subgraph cluster_adaptive {
+        label="Adaptive Difficulty System";
+        style=filled;
+        color=plum;
+        
+        UserPerformance [label="User Performance\nData", fillcolor=lightblue];
+        SageMakerModel [label="SageMaker\nXGBoost Model", fillcolor=lightcoral];
+        DifficultyPrediction [label="Difficulty Level\nPrediction (1-5)", fillcolor=lightgreen];
+        
+        UserPerformance -> SageMakerModel [label="Features:\nMastery, Accuracy,\nTime, Hints"];
+        SageMakerModel -> DifficultyPrediction;
+    }
+    
+    subgraph cluster_unlocking {
+        label="Prerequisite Unlocking Logic";
+        style=filled;
+        color=lightgreen;
+        
+        CheckPrereq [label="Check All\nPrerequisites", shape=diamond, fillcolor=yellow];
+        AllMastered [label="All >= 80%?", shape=diamond, fillcolor=yellow];
+        UnlockConcept [label="Unlock Concept", fillcolor=lightgreen];
+        PartialUnlock [label="Show as\nChallenging", fillcolor=yellow];
+        KeepLocked [label="Keep Locked", fillcolor=lightcoral];
+        
+        CheckPrereq -> AllMastered;
+        AllMastered -> UnlockConcept [label="Yes"];
+        AllMastered -> PartialUnlock [label="60-79%"];
+        AllMastered -> KeepLocked [label="<60%"];
+    }
+    
+    // System connections
+    Mechanics -> MasteryScore [style=dashed, label="calculates"];
+    MasteryScore -> CheckPrereq [style=dashed, label="triggers"];
+    DifficultyPrediction -> Dynamics [style=dashed, label="adjusts\nquestions"];
+}

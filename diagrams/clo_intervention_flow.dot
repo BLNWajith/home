@@ -1,0 +1,96 @@
+digraph CLOInterventionFlow {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontsize=11];
+    
+    labelloc="t";
+    label="Cognitive Load Optimizer - Intervention Flow";
+    fontsize=16;
+    
+    Start [label="Student Solving\nQuestion", fillcolor="#BBDEFB", shape=ellipse];
+    
+    // Biometric Collection
+    subgraph cluster_collection {
+        label="Real-Time Biometric Collection";
+        style=filled;
+        color="#E1BEE7";
+        
+        B1 [label="Typing Velocity", fillcolor="#CE93D8"];
+        B2 [label="Pause Duration", fillcolor="#CE93D8"];
+        B3 [label="Error Correction Rate", fillcolor="#CE93D8"];
+        B4 [label="Hint Request Timing", fillcolor="#CE93D8"];
+        B5 [label="Question Revisits", fillcolor="#CE93D8"];
+        B6 [label="Interaction Rhythm", fillcolor="#CE93D8"];
+        B7 [label="Response Latency", fillcolor="#CE93D8"];
+    }
+    
+    Stream [label="Kinesis\nData Stream", fillcolor="#FF9800", fontcolor="white"];
+    
+    Model [label="SageMaker LSTM\nCognitive Load Model\n(<100ms inference)", fillcolor="#E91E63", fontcolor="white", shape=box3d];
+    
+    Score [label="Cognitive Load Score\n(0-100)", fillcolor="#FFF176", shape=diamond];
+    
+    // Decision Points
+    Overload [label="Score > 75?\n(OVERLOAD)", fillcolor="#EF5350", fontcolor="white", shape=diamond];
+    Underload [label="Score < 25?\n(UNDERLOAD)", fillcolor="#42A5F5", fontcolor="white", shape=diamond];
+    FlowState [label="Score 40-60?\n(FLOW STATE)", fillcolor="#66BB6A", fontcolor="white", shape=diamond];
+    
+    // Interventions
+    subgraph cluster_overload {
+        label="Overload Interventions";
+        style=filled;
+        color="#FFCDD2";
+        
+        O1 [label="30-Second\nBrain Break", fillcolor="#EF5350", fontcolor="white"];
+        O2 [label="Reduce Difficulty\nby 1 Level", fillcolor="#EF5350", fontcolor="white"];
+        O3 [label="Proactive L1 Hint\n(After 60s)", fillcolor="#EF5350", fontcolor="white"];
+        O4 [label="Increase Time Limit\nby 25%", fillcolor="#EF5350", fontcolor="white"];
+    }
+    
+    subgraph cluster_underload {
+        label="Underload Interventions";
+        style=filled;
+        color="#BBDEFB";
+        
+        U1 [label="Increase Difficulty\nby 1 Level", fillcolor="#42A5F5", fontcolor="white"];
+        U2 [label="Introduce\nSpeed Bonus", fillcolor="#42A5F5", fontcolor="white"];
+        U3 [label="Multi-Step\nProblems", fillcolor="#42A5F5", fontcolor="white"];
+        U4 [label="Show Leaderboard\nChallenge", fillcolor="#42A5F5", fontcolor="white"];
+    }
+    
+    subgraph cluster_flow {
+        label="Flow State Maintenance";
+        style=filled;
+        color="#C8E6C9";
+        
+        F1 [label="Maintain Current\nDifficulty & Pacing", fillcolor="#66BB6A", fontcolor="white"];
+        F2 [label="Suppress Non-Critical\nNotifications", fillcolor="#66BB6A", fontcolor="white"];
+        F3 [label="Suggest Continue\n'You're on a roll!'", fillcolor="#66BB6A", fontcolor="white"];
+        F4 [label="Award Flow State\nBonus Points", fillcolor="#66BB6A", fontcolor="white"];
+    }
+    
+    Update [label="Update CLO State\nin DynamoDB", fillcolor="#FFF176"];
+    
+    Continue [label="Continue\nLearning", fillcolor="#BBDEFB", shape=ellipse];
+    
+    // Flow
+    Start -> {B1, B2, B3, B4, B5, B6, B7};
+    {B1, B2, B3, B4, B5, B6, B7} -> Stream;
+    Stream -> Model;
+    Model -> Score;
+    Score -> Overload;
+    
+    Overload -> {O1, O2, O3, O4} [label="Yes", color="#F44336", penwidth=2];
+    Overload -> Underload [label="No"];
+    
+    Underload -> {U1, U2, U3, U4} [label="Yes", color="#2196F3", penwidth=2];
+    Underload -> FlowState [label="No"];
+    
+    FlowState -> {F1, F2, F3, F4} [label="Yes", color="#4CAF50", penwidth=2];
+    FlowState -> Update [label="No"];
+    
+    {O1, O2, O3, O4} -> Update;
+    {U1, U2, U3, U4} -> Update;
+    {F1, F2, F3, F4} -> Update;
+    
+    Update -> Continue;
+}

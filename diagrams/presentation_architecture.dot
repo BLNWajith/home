@@ -1,0 +1,125 @@
+digraph HomePresentationArchitecture {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontsize=14];
+    edge [fontsize=12];
+    
+    // Title
+    labelloc="t";
+    label="Home Platform - AWS Architecture Overview\nAI-Driven Adaptive Learning for Bharat";
+    fontsize=18;
+    
+    // Layer 1: Students
+    Student [label="Students\n━━━━━━━━━━\nGrades 8-12\nJEE/NEET Aspirants", 
+             fillcolor="#4CAF50", 
+             fontcolor="white",
+             shape=ellipse,
+             width=2.5];
+    
+    // Layer 2: Frontend
+    Frontend [label="Progressive Web App\n━━━━━━━━━━━━━━━━━━━━\nReact • D3.js Visualization\nOffline Support", 
+              fillcolor="#2196F3",
+              fontcolor="white",
+              width=3.5];
+    
+    // Layer 3: CDN
+    CDN [label="AWS CloudFront\n━━━━━━━━━━━━━━━━━━━━\nEdge Caching • Low-Bandwidth Mode\nMumbai, Delhi, Bangalore", 
+         fillcolor="#FF9800",
+         fontcolor="white",
+         width=3.5];
+    
+    // Layer 4: API Gateway
+    API [label="AWS API Gateway + Cognito\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nREST API • JWT Auth • Rate Limiting", 
+         fillcolor="#9C27B0",
+         fontcolor="white",
+         width=3.5];
+    
+    // Layer 5: Lambda Services
+    Lambda [label="AWS Lambda Microservices\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nQuestion • Hint • Progress • Report", 
+            fillcolor="#00BCD4",
+            fontcolor="white",
+            width=3.5];
+    
+    // Layer 6: AI/ML (3 boxes side by side)
+    subgraph cluster_ai {
+        label="AI/ML Intelligence Layer";
+        style=filled;
+        color="#FFE0E0";
+        fontsize=14;
+        
+        Bedrock [label="AWS Bedrock\n━━━━━━━━━━━━━━\nClaude 3 Sonnet\n\nSocratic Hints\nPerformance Reports", 
+                 fillcolor="#E91E63",
+                 fontcolor="white",
+                 width=2.5];
+        
+        SageMaker [label="AWS SageMaker\n━━━━━━━━━━━━━━\nXGBoost Model\n\nAdaptive Difficulty\nReal-time Prediction", 
+                   fillcolor="#E91E63",
+                   fontcolor="white",
+                   width=2.5];
+        
+        Translate [label="AWS Translate\n━━━━━━━━━━━━━━\n6 Languages\n\nHindi, Tamil, Telugu\nBengali, Marathi", 
+                   fillcolor="#E91E63",
+                   fontcolor="white",
+                   width=2.5];
+    }
+    
+    // Layer 7: Data Storage (3 boxes side by side)
+    subgraph cluster_data {
+        label="Data & Storage Layer";
+        style=filled;
+        color="#E0F0E0";
+        fontsize=14;
+        
+        DynamoDB [label="AWS DynamoDB\n━━━━━━━━━━━━━━\nKnowledge Graph\nUser Progress\nMastery Scores", 
+                  fillcolor="#4CAF50",
+                  fontcolor="white",
+                  shape=cylinder,
+                  width=2.5];
+        
+        S3 [label="AWS S3\n━━━━━━━━━━━━━━\nPerformance Reports\nTranslated Content\nMedia Assets", 
+            fillcolor="#4CAF50",
+            fontcolor="white",
+            shape=cylinder,
+            width=2.5];
+        
+        Cache [label="ElastiCache\n━━━━━━━━━━━━━━\nSession State\nFrequent Queries\n5-min TTL", 
+               fillcolor="#4CAF50",
+               fontcolor="white",
+               shape=cylinder,
+               width=2.5];
+    }
+    
+    // Layer 8: Security
+    Security [label="Security & Monitoring\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nKMS Encryption • IAM Access Control\nCloudWatch Logs • GuardDuty Threats", 
+              fillcolor="#F44336",
+              fontcolor="white",
+              width=4.5];
+    
+    // Key Metrics Box
+    Metrics [label="Platform Metrics\n━━━━━━━━━━━━━━━━━━━━━━━━\n✓ Cost: <$0.10 per user/month\n✓ Latency: <500ms (p95)\n✓ Scale: 10,000+ concurrent users\n✓ Uptime: 99.5% availability", 
+             fillcolor="#FFF9C4",
+             shape=note,
+             fontsize=12,
+             style="filled,bold",
+             width=3];
+    
+    // Connections with labels
+    Student -> Frontend [label="Access", penwidth=3, color="#4CAF50"];
+    Frontend -> CDN [label="Content\nDelivery", penwidth=3, color="#2196F3"];
+    CDN -> API [label="API\nRequests", penwidth=3, color="#FF9800"];
+    API -> Lambda [label="Route\nServices", penwidth=3, color="#9C27B0"];
+    
+    Lambda -> Bedrock [label="Generate", penwidth=2, color="#E91E63"];
+    Lambda -> SageMaker [label="Predict", penwidth=2, color="#E91E63"];
+    Lambda -> Translate [label="Translate", penwidth=2, color="#E91E63"];
+    
+    Lambda -> DynamoDB [label="Read/Write", penwidth=2, color="#4CAF50"];
+    Lambda -> S3 [label="Store", penwidth=2, color="#4CAF50"];
+    Lambda -> Cache [label="Cache", penwidth=2, color="#4CAF50"];
+    
+    DynamoDB -> Security [label="Encrypt", style=dashed, color="#F44336"];
+    S3 -> Security [label="Encrypt", style=dashed, color="#F44336"];
+    Lambda -> Security [label="Monitor", style=dashed, color="#F44336"];
+    
+    // Position metrics box
+    {rank=same; Security; Metrics}
+}

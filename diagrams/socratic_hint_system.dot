@@ -1,0 +1,111 @@
+digraph SocraticHintSystem {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled"];
+    
+    Start [label="Student Stuck\non Problem", fillcolor=lightcoral];
+    
+    subgraph cluster_hint_request {
+        label="Hint Request Flow";
+        style=filled;
+        color=lightblue;
+        
+        RequestHint [label="Request Hint", fillcolor=lightyellow];
+        CheckHintLevel [label="Check Current\nHint Level", shape=diamond, fillcolor=yellow];
+    }
+    
+    subgraph cluster_level1 {
+        label="Level 1: Conceptual Nudge";
+        style=filled;
+        color=lightgreen;
+        
+        L1Prompt [label="Generate L1 Prompt:\n'Remind relevant concept\nwithout solution methods'", fillcolor=lightblue];
+        L1Bedrock [label="AWS Bedrock\nClaude 3 Sonnet", fillcolor=plum];
+        L1Output [label="Output:\n'Think about force\nand acceleration.\nWhat law connects them?'", fillcolor=lightgreen];
+        L1Penalty [label="Point Penalty: -15%", fillcolor=lightcoral];
+    }
+    
+    subgraph cluster_level2 {
+        label="Level 2: Method Suggestion";
+        style=filled;
+        color=yellow;
+        
+        L2Prompt [label="Generate L2 Prompt:\n'Suggest approach\nwithout revealing steps'", fillcolor=lightblue];
+        L2Bedrock [label="AWS Bedrock\nClaude 3 Sonnet", fillcolor=plum];
+        L2Output [label="Output:\n'Try drawing a\nfree-body diagram.\nWhich forces act?'", fillcolor=yellow];
+        L2Penalty [label="Point Penalty: -30%", fillcolor=lightcoral];
+    }
+    
+    subgraph cluster_level3 {
+        label="Level 3: Step-by-Step Guidance";
+        style=filled;
+        color=lightcoral;
+        
+        L3Prompt [label="Generate L3 Prompt:\n'Provide step hints\nbut require calculations'", fillcolor=lightblue];
+        L3Bedrock [label="AWS Bedrock\nClaude 3 Sonnet", fillcolor=plum];
+        L3Output [label="Output:\n'Step 1: Identify forces\nStep 2: Apply F=ma\nStep 3: Solve for a'", fillcolor=lightcoral];
+        L3Penalty [label="Point Penalty: -45%", fillcolor=red];
+    }
+    
+    subgraph cluster_validation {
+        label="Answer Prevention System";
+        style=filled;
+        color=pink;
+        
+        PostProcess [label="Post-Processing\nFilter", fillcolor=lightblue];
+        CheckNumerical [label="Contains\nNumerical Answer?", shape=diamond, fillcolor=yellow];
+        CheckSolution [label="Reveals\nComplete Solution?", shape=diamond, fillcolor=yellow];
+        Regenerate [label="Regenerate Hint\nwith Stricter\nConstraints", fillcolor=lightcoral];
+        ApproveHint [label="Approve Hint", fillcolor=lightgreen];
+    }
+    
+    DisplayHint [label="Display Hint\nto Student", fillcolor=lightgreen];
+    LogHint [label="Log Hint Usage\nto DynamoDB", fillcolor=lightgray];
+    UpdatePoints [label="Update Point\nCalculation", fillcolor=lightyellow];
+    
+    TryAgain [label="Student Tries\nAgain", fillcolor=lightblue];
+    StillStuck [label="Still Stuck?", shape=diamond, fillcolor=yellow];
+    MaxHints [label="Max Hints\nReached?", shape=diamond, fillcolor=yellow];
+    
+    // Flow connections
+    Start -> RequestHint;
+    RequestHint -> CheckHintLevel;
+    
+    CheckHintLevel -> L1Prompt [label="Level 1"];
+    CheckHintLevel -> L2Prompt [label="Level 2"];
+    CheckHintLevel -> L3Prompt [label="Level 3"];
+    
+    L1Prompt -> L1Bedrock;
+    L1Bedrock -> L1Output;
+    L1Output -> L1Penalty;
+    L1Penalty -> PostProcess;
+    
+    L2Prompt -> L2Bedrock;
+    L2Bedrock -> L2Output;
+    L2Output -> L2Penalty;
+    L2Penalty -> PostProcess;
+    
+    L3Prompt -> L3Bedrock;
+    L3Bedrock -> L3Output;
+    L3Output -> L3Penalty;
+    L3Penalty -> PostProcess;
+    
+    PostProcess -> CheckNumerical;
+    CheckNumerical -> CheckSolution [label="No"];
+    CheckNumerical -> Regenerate [label="Yes"];
+    CheckSolution -> ApproveHint [label="No"];
+    CheckSolution -> Regenerate [label="Yes"];
+    
+    Regenerate -> PostProcess [label="Retry"];
+    
+    ApproveHint -> DisplayHint;
+    DisplayHint -> LogHint;
+    LogHint -> UpdatePoints;
+    UpdatePoints -> TryAgain;
+    
+    TryAgain -> StillStuck;
+    StillStuck -> MaxHints [label="Yes"];
+    StillStuck -> TryAgain [label="No, Solved!"];
+    
+    MaxHints -> RequestHint [label="No\n(Next Level)"];
+    MaxHints -> TryAgain [label="Yes\n(3 Hints Used)"];
+}
